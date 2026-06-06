@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SlideCraft — Modern Presentation Builder</title>
+  <meta name="description" content="Create stunning presentations with SlideCraft. Drag-and-drop slides, rich themes, custom fonts, and PDF export.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- html2pdf.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background decorations -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- THEME PICKER MODAL -->
+  <div id="theme-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="theme-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="theme-modal-title">Choose Theme</h2>
+        <button id="close-theme-modal" class="modal-close-btn" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-section-label">Formal Themes</p>
+        <div class="theme-grid" id="formal-themes">
+          <button class="theme-card" data-theme="theme-corporate" data-bg="">
+            <div class="theme-preview theme-preview-corporate"></div>
+            <span>Corporate Blue</span>
+          </button>
+          <button class="theme-card" data-theme="theme-executive" data-bg="">
+            <div class="theme-preview theme-preview-executive"></div>
+            <span>Executive Dark</span>
+          </button>
+          <button class="theme-card" data-theme="theme-clean" data-bg="">
+            <div class="theme-preview theme-preview-clean"></div>
+            <span>Clean White</span>
+          </button>
+          <button class="theme-card" data-theme="theme-slate" data-bg="">
+            <div class="theme-preview theme-preview-slate"></div>
+            <span>Slate Pro</span>
+          </button>
+          <button class="theme-card" data-theme="theme-forest" data-bg="">
+            <div class="theme-preview theme-preview-forest"></div>
+            <span>Forest Green</span>
+          </button>
+        </div>
+
+        <p class="modal-section-label" style="margin-top:20px;">Creative Themes</p>
+        <div class="theme-grid" id="informal-themes">
+          <button class="theme-card" data-theme="theme-cloud-dream" data-bg="">
+            <div class="theme-preview theme-preview-cloud"></div>
+            <span>Cloud Dream</span>
+          </button>
+          <button class="theme-card" data-theme="theme-cotton-candy" data-bg="">
+            <div class="theme-preview theme-preview-candy"></div>
+            <span>Cotton Candy</span>
+          </button>
+          <button class="theme-card" data-theme="theme-sunset" data-bg="">
+            <div class="theme-preview theme-preview-sunset"></div>
+            <span>Sunset Glow</span>
+          </button>
+          <button class="theme-card" data-theme="theme-ocean" data-bg="">
+            <div class="theme-preview theme-preview-ocean"></div>
+            <span>Deep Ocean</span>
+          </button>
+          <button class="theme-card" data-theme="theme-aurora" data-bg="">
+            <div class="theme-preview theme-preview-aurora"></div>
+            <span>Aurora Night</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACKGROUND PICKER MODAL -->
+  <div id="bg-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="bg-modal-title">
+    <div class="modal-box modal-box-wide">
+      <div class="modal-header">
+        <h2 id="bg-modal-title">Background</h2>
+        <button id="close-bg-modal" class="modal-close-btn" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-section-label">Illustrated — Formal</p>
+        <div class="bg-grid">
+
+          <button class="bg-card" data-bg-class="bg-floral-blue" title="Floral Border">
+            <div class="bg-thumb-img bg-floral-blue"></div>
+            <span>Floral Blue</span>
+          </button>
+
+          <button class="bg-card" data-bg-class="bg-corporate-corners" title="Corporate Corners">
+            <div class="bg-thumb-img bg-corporate-corners"></div>
+            <span>Corporate</span>
+          </button>
+
+          <button class="bg-card" data-bg-class="bg-minimal-gold" title="Minimal Gold Frame">
+            <div class="bg-thumb-img bg-minimal-gold"></div>
+            <span>Minimal Gold</span>
+          </button>
+
+          <button class="bg-card" data-bg-class="bg-blue-waves" title="Blue Waves">
+            <div class="bg-thumb-img bg-blue-waves"></div>
+            <span>Blue Waves</span>
+          </button>
+
+          <button class="bg-card" data-bg-class="bg-torn-navy" title="Torn Navy">
+            <div class="bg-thumb-img bg-torn-navy"></div>
+            <span>Torn Navy</span>
+          </button>
+
+          <button class="bg-card" data-bg-class="bg-diagonal-modern" title="Modern Diagonal">
+            <div class="bg-thumb-img bg-diagonal-modern"></div>
+            <span>Diagonal</span>
+          </button>
+
+          <button class="bg-card" data-bg-class="bg-grid-paper" title="Grid Paper">
+            <div class="bg-thumb-img bg-grid-paper"></div>
+            <span>Grid Paper</span>
+          </button>
+        </div>
+
+        <p class="modal-section-label" style="margin-top:18px;">Creative</p>
+        <div class="bg-grid">
+          <button class="bg-card" data-bg-class="bg-botanical" title="Botanical">
+            <div class="bg-thumb-img bg-botanical"></div>
+            <span>Botanical</span>
+          </button>
+
+          <button class="bg-card" data-bg-class="bg-watercolor-pink" title="Watercolor">
+            <div class="bg-thumb-img bg-watercolor-pink"></div>
+            <span>Watercolor</span>
+          </button>
+
+          <button class="bg-card" data-bg-class="bg-spotlight" title="Spotlight">
+            <div class="bg-thumb-img bg-spotlight"></div>
+            <span>Spotlight</span>
+          </button>
+
+          <button class="bg-card" data-bg-class="bg-quote-dark" title="Dark Quote">
+            <div class="bg-thumb-img bg-quote-dark"></div>
+            <span>Dark Quote</span>
+          </button>
+
+          <button class="bg-card" data-bg-class="bg-galaxy" title="Galaxy">
+            <div class="bg-thumb-img bg-galaxy"></div>
+            <span>Galaxy</span>
+          </button>
+        </div>
+
+        <div class="bg-import-row">
+          <label class="btn-import-bg" id="import-bg-label">
+            <i data-lucide="upload-cloud"></i>
+            Import from device
+            <input type="file" id="bg-file-input" accept="image/*" style="display:none;">
+          </label>
+          <button class="btn-clear-bg" id="btn-clear-bg">
+            <i data-lucide="rotate-ccw"></i> Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-layout">
+
+    <!-- LEFT PANEL: Editor -->
+    <aside class="editor-panel">
+      <header class="editor-header">
+        <div class="app-logo">
+          <div class="logo-icon"><i data-lucide="presentation"></i></div>
+          <div>
+            <h1>SlideCraft</h1>
+            <span>Presentation Builder</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="editor-scroll">
+        <div id="editor-cards-container" class="cards-list"></div>
+        <button id="btn-add-slide" class="btn btn-add-slide">
+          <i data-lucide="plus"></i> Add Slide
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL: Preview -->
+    <main class="preview-panel">
+
+      <!-- Top Action Bar -->
+      <header class="preview-header">
+        <div class="header-left-actions">
+          <button id="btn-open-theme" class="btn btn-header">
+            <i data-lucide="palette"></i> Theme
+          </button>
+          <button id="btn-open-bg" class="btn btn-header">
+            <i data-lucide="image"></i> Background
+          </button>
+        </div>
+
+        <div class="preview-actions">
+          <button id="btn-save-pdf" class="btn btn-secondary">
+            <i data-lucide="file-text"></i> Save as PDF
+          </button>
+          <button id="btn-present" class="btn btn-primary">
+            <i data-lucide="play"></i> Present
+          </button>
+        </div>
+      </header>
+
+      <!-- Slide Workspace -->
+      <div class="preview-workspace">
+        <div class="slide-viewport-wrapper">
+          <div class="slide-card" id="presentation-slide-card">
+            <!-- Draggable elements rendered here by JS -->
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="deck-controls">
+          <button id="btn-prev-slide" class="btn-nav" title="Previous Slide">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <div class="deck-status">
+            <span id="slide-index-indicator" class="index-indicator">1 / 1</span>
+            <div class="progress-bar-container">
+              <div id="deck-progress-bar" class="progress-bar" style="width:100%"></div>
+            </div>
+          </div>
+          <button id="btn-next-slide" class="btn-nav" title="Next Slide">
+            <i data-lucide="chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="keybind-hint">
+          <i data-lucide="keyboard"></i>
+          <span>Arrow keys to navigate · Drag elements to reposition</span>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
